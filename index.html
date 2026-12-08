@@ -1,344 +1,320 @@
 <!doctype html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hagar Arafa | Junior Data Engineer</title>
-  <meta name="description" content="Hagar Arafa is a junior data engineer in Alexandria, Egypt. She builds ETL workflows with SQL Server, SSIS and Python. See selected work and get in touch.">
-  <meta name="author" content="Hagar Arafa">
-  <meta name="theme-color" content="#E9EEEB">
+  <meta name="description" content="Hagar Arafa is a junior data engineer in Alexandria, Egypt. ETL workflows, SQL Server, SSIS, PostgreSQL and Python.">
+  <meta name="theme-color" content="#05090A">
+  <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://hager-arafa-portfolio.vercel.app/">
-
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hagar Arafa | Junior Data Engineer">
-  <meta property="og:description" content="ETL workflows with SQL Server, SSIS and Python. Selected work from Alexandria, Egypt.">
+  <meta property="og:description" content="ETL workflows, SQL Server, SSIS, PostgreSQL and Python. Based in Alexandria, Egypt.">
   <meta property="og:url" content="https://hager-arafa-portfolio.vercel.app/">
   <meta property="og:image" content="https://hager-arafa-portfolio.vercel.app/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
-
+  <meta name="twitter:image" content="https://hager-arafa-portfolio.vercel.app/assets/og.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/lm-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-display-200.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-italic.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/fonts/inter-400.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="style.css">
-
-  <script>
-    /* Tells the CSS that JavaScript is running, so animations only
-       start when they can actually finish. */
-    document.documentElement.className = 'js';
-    /* Safety net: if script.js ever fails to load, show the page anyway. */
-    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 3500);
-  </script>
-
   <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Hagar Arafa",
-      "jobTitle": "Junior Data Engineer",
-      "url": "https://hager-arafa-portfolio.vercel.app/",
-      "address": { "@type": "PostalAddress", "addressLocality": "Alexandria", "addressCountry": "EG" },
-      "alumniOf": "Kafrelsheikh University"
-    }
+  {"@context":"https://schema.org","@type":"Person","name":"Hagar Arafa","jobTitle":"Junior Data Engineer","address":{"@type":"PostalAddress","addressLocality":"Alexandria","addressCountry":"EG"},"url":"https://hager-arafa-portfolio.vercel.app/","sameAs":["https://www.linkedin.com/in/hagar-arafa-413707416/","https://github.com/hegererefe111-debug"]}
+  </script>
+  <script>
+    /* Runs before first paint: marks that JS works, and guarantees the page can never stay hidden. */
+    document.documentElement.className = 'js';
+    setTimeout(function () { document.documentElement.classList.add('is-ready', 'intro-done'); }, 7000);
   </script>
 </head>
-
 <body>
-  <!-- Logo, drawn once and reused. The crossbars of the H and the A are sine waves. -->
+
+  <!-- Shared SVG: logo symbol and the duotone filter used on the portrait -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="mark" viewBox="0 0 72 64">
-      <g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M10 12V52M32 12V52"/>
-        <path class="mark__wave" d="M10 32C14 24 18 24 21 32S28 40 32 32"/>
-        <path d="M32 52L47 12L62 52"/>
-        <path class="mark__wave" d="M36.5 40C40 34 43 34 47 40S54 46 57.5 40"/>
-      </g>
-    </symbol>
-    <symbol id="arrow" viewBox="0 0 16 16">
-      <path d="M4 12L12 4M5.5 4H12V10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="down" viewBox="0 0 16 16">
-      <path d="M8 3V12M4 8.5L8 12.5L12 8.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
+    <defs><symbol id="mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M32.00 8.00L32.00 4.40M35.29 7.02L35.60 4.64M38.52 7.66L39.14 5.34M41.64 8.72L42.56 6.50M44.00 11.22L45.80 8.10M47.34 12.01L48.80 10.10M49.82 14.18L51.52 12.48M51.99 16.66L53.90 15.20M52.78 20.00L55.90 18.20M55.28 22.36L57.50 21.44M56.34 25.48L58.66 24.86M56.98 28.71L59.36 28.40M56.00 32.00L59.60 32.00M56.98 35.29L59.36 35.60M56.34 38.52L58.66 39.14M55.28 41.64L57.50 42.56M52.78 44.00L55.90 45.80M51.99 47.34L53.90 48.80M49.82 49.82L51.52 51.52M47.34 51.99L48.80 53.90M44.00 52.78L45.80 55.90M41.64 55.28L42.56 57.50M38.52 56.34L39.14 58.66M35.29 56.98L35.60 59.36M32.00 56.00L32.00 59.60M28.71 56.98L28.40 59.36M25.48 56.34L24.86 58.66M22.36 55.28L21.44 57.50M20.00 52.78L18.20 55.90M16.66 51.99L15.20 53.90M14.18 49.82L12.48 51.52M12.01 47.34L10.10 48.80M11.22 44.00L8.10 45.80M8.72 41.64L6.50 42.56M7.66 38.52L5.34 39.14M7.02 35.29L4.64 35.60M8.00 32.00L4.40 32.00M7.02 28.71L4.64 28.40M7.66 25.48L5.34 24.86M8.72 22.36L6.50 21.44M11.22 20.00L8.10 18.20M12.01 16.66L10.10 15.20M14.18 14.18L12.48 12.48M16.66 12.01L15.20 10.10M20.00 11.22L18.20 8.10M22.36 8.72L21.44 6.50M25.48 7.66L24.86 5.34M28.71 7.02L28.40 4.64" fill="none" stroke="currentColor" stroke-width="1" opacity=".75"/><path d="M22 20.5V43.5M42 20.5V43.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/><path d="M22 32C25.2 28 28.6 28 32 32S38.8 36 42 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="32" cy="32" r="2.3" fill="var(--lamp, #F3D890)"/></symbol>
+      <filter id="duo" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.03 0.94"/>
+          <feFuncG type="table" tableValues="0.045 0.87"/>
+          <feFuncB type="table" tableValues="0.055 0.72"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
   </svg>
+
+  <!-- ========== INTRO (JS only) ========== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__bg" id="introBg"></div>
+    <div class="intro__center" id="introCenter">
+      <svg class="intro__mark" viewBox="0 0 64 64" aria-hidden="true"><circle class="im-ring" cx="32" cy="32" r="30" pathLength="1"/><g class="im-ticks"><line style="--i:0" x1="32.00" y1="8.00" x2="32.00" y2="4.40"/><line style="--i:1" x1="35.29" y1="7.02" x2="35.60" y2="4.64"/><line style="--i:2" x1="38.52" y1="7.66" x2="39.14" y2="5.34"/><line style="--i:3" x1="41.64" y1="8.72" x2="42.56" y2="6.50"/><line style="--i:4" x1="44.00" y1="11.22" x2="45.80" y2="8.10"/><line style="--i:5" x1="47.34" y1="12.01" x2="48.80" y2="10.10"/><line style="--i:6" x1="49.82" y1="14.18" x2="51.52" y2="12.48"/><line style="--i:7" x1="51.99" y1="16.66" x2="53.90" y2="15.20"/><line style="--i:8" x1="52.78" y1="20.00" x2="55.90" y2="18.20"/><line style="--i:9" x1="55.28" y1="22.36" x2="57.50" y2="21.44"/><line style="--i:10" x1="56.34" y1="25.48" x2="58.66" y2="24.86"/><line style="--i:11" x1="56.98" y1="28.71" x2="59.36" y2="28.40"/><line style="--i:12" x1="56.00" y1="32.00" x2="59.60" y2="32.00"/><line style="--i:13" x1="56.98" y1="35.29" x2="59.36" y2="35.60"/><line style="--i:14" x1="56.34" y1="38.52" x2="58.66" y2="39.14"/><line style="--i:15" x1="55.28" y1="41.64" x2="57.50" y2="42.56"/><line style="--i:16" x1="52.78" y1="44.00" x2="55.90" y2="45.80"/><line style="--i:17" x1="51.99" y1="47.34" x2="53.90" y2="48.80"/><line style="--i:18" x1="49.82" y1="49.82" x2="51.52" y2="51.52"/><line style="--i:19" x1="47.34" y1="51.99" x2="48.80" y2="53.90"/><line style="--i:20" x1="44.00" y1="52.78" x2="45.80" y2="55.90"/><line style="--i:21" x1="41.64" y1="55.28" x2="42.56" y2="57.50"/><line style="--i:22" x1="38.52" y1="56.34" x2="39.14" y2="58.66"/><line style="--i:23" x1="35.29" y1="56.98" x2="35.60" y2="59.36"/><line style="--i:24" x1="32.00" y1="56.00" x2="32.00" y2="59.60"/><line style="--i:25" x1="28.71" y1="56.98" x2="28.40" y2="59.36"/><line style="--i:26" x1="25.48" y1="56.34" x2="24.86" y2="58.66"/><line style="--i:27" x1="22.36" y1="55.28" x2="21.44" y2="57.50"/><line style="--i:28" x1="20.00" y1="52.78" x2="18.20" y2="55.90"/><line style="--i:29" x1="16.66" y1="51.99" x2="15.20" y2="53.90"/><line style="--i:30" x1="14.18" y1="49.82" x2="12.48" y2="51.52"/><line style="--i:31" x1="12.01" y1="47.34" x2="10.10" y2="48.80"/><line style="--i:32" x1="11.22" y1="44.00" x2="8.10" y2="45.80"/><line style="--i:33" x1="8.72" y1="41.64" x2="6.50" y2="42.56"/><line style="--i:34" x1="7.66" y1="38.52" x2="5.34" y2="39.14"/><line style="--i:35" x1="7.02" y1="35.29" x2="4.64" y2="35.60"/><line style="--i:36" x1="8.00" y1="32.00" x2="4.40" y2="32.00"/><line style="--i:37" x1="7.02" y1="28.71" x2="4.64" y2="28.40"/><line style="--i:38" x1="7.66" y1="25.48" x2="5.34" y2="24.86"/><line style="--i:39" x1="8.72" y1="22.36" x2="6.50" y2="21.44"/><line style="--i:40" x1="11.22" y1="20.00" x2="8.10" y2="18.20"/><line style="--i:41" x1="12.01" y1="16.66" x2="10.10" y2="15.20"/><line style="--i:42" x1="14.18" y1="14.18" x2="12.48" y2="12.48"/><line style="--i:43" x1="16.66" y1="12.01" x2="15.20" y2="10.10"/><line style="--i:44" x1="20.00" y1="11.22" x2="18.20" y2="8.10"/><line style="--i:45" x1="22.36" y1="8.72" x2="21.44" y2="6.50"/><line style="--i:46" x1="25.48" y1="7.66" x2="24.86" y2="5.34"/><line style="--i:47" x1="28.71" y1="7.02" x2="28.40" y2="4.64"/></g><path class="im-h" d="M22 20.5V43.5" pathLength="1"/><path class="im-h" d="M42 20.5V43.5" pathLength="1"/><path class="im-wave" d="M22 32C25.2 28 28.6 28 32 32S38.8 36 42 32" pathLength="1"/><circle class="im-lamp" cx="32" cy="32" r="2.3"/></svg>
+      <div class="intro__beam"></div>
+      <p class="intro__label mono"><span id="introPct">000</span><span class="intro__sep"></span><span>Alexandria 31.20°N 29.92°E</span></p>
+    </div>
+    <button type="button" class="intro__skip mono" id="introSkip">Skip</button>
+  </div>
+
+  <div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="bar" id="bar">
-    <div class="bar__inner wrap">
+    <div class="bar__in">
       <a class="brand" href="#top" aria-label="Hagar Arafa, back to top">
         <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
         <span class="brand__name">Hagar Arafa</span>
       </a>
 
       <nav class="bar__nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#toolbox">Toolbox</a>
-        <a href="#path">Path</a>
-        <a href="#contact">Contact</a>
+        <a href="#about" data-n="01"><span class="roll" data-t="About"><span>About</span></span></a>
+        <a href="#work" data-n="02"><span class="roll" data-t="Work"><span>Work</span></span></a>
+        <a href="#toolbox" data-n="03"><span class="roll" data-t="Toolbox"><span>Toolbox</span></span></a>
+        <a href="#path" data-n="04"><span class="roll" data-t="Path"><span>Path</span></span></a>
+        <a href="#contact" data-n="05"><span class="roll" data-t="Contact"><span>Contact</span></span></a>
       </nav>
 
       <div class="bar__end">
-        <a class="pill" href="assets/Hagar-Arafa-CV.pdf" download>
-          <span>CV</span>
-          <svg aria-hidden="true"><use href="#down"/></svg>
-        </a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
-          <span class="menu-btn__label">Menu</span>
-        </button>
+        <p class="clock mono" aria-hidden="true"><i></i>ALX <span id="clock">--:--:--</span></p>
+        <a class="pill mag" href="assets/Hagar-Arafa-CV.pdf" download><span>CV</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5L8 11l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-btn__l"></span><span class="menu-btn__l"></span><span class="sr">Menu</span></button>
       </div>
     </div>
   </header>
 
-  <!-- Full-screen menu, phones and tablets only -->
   <div class="menu" id="menu" hidden>
     <nav class="menu__nav" aria-label="Mobile">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#toolbox">Toolbox</a>
-      <a href="#path">Path</a>
-      <a href="#contact">Contact</a>
+      <a href="#about"><i class="mono">01</i>About</a>
+      <a href="#work"><i class="mono">02</i>Work</a>
+      <a href="#toolbox"><i class="mono">03</i>Toolbox</a>
+      <a href="#path"><i class="mono">04</i>Path</a>
+      <a href="#contact"><i class="mono">05</i>Contact</a>
     </nav>
+    <p class="menu__foot mono">31.20°N 29.92°E · Alexandria</p>
   </div>
 
-  <!-- Section ruler, wide screens only. It is the page's navigation and progress. -->
-  <nav class="ruler" id="ruler" aria-label="Page sections">
-    <span class="ruler__line" aria-hidden="true"><span class="ruler__fill" id="rulerFill"></span></span>
-    <ul>
-      <li><a href="#top" data-ruler="top"><span>Intro</span></a></li>
-      <li><a href="#about" data-ruler="about"><span>About</span></a></li>
-      <li><a href="#work" data-ruler="work"><span>Work</span></a></li>
-      <li><a href="#toolbox" data-ruler="toolbox"><span>Toolbox</span></a></li>
-      <li><a href="#path" data-ruler="path"><span>Path</span></a></li>
-      <li><a href="#contact" data-ruler="contact"><span>Contact</span></a></li>
-    </ul>
-  </nav>
+  <p class="hud mono" id="hud" aria-hidden="true"><span id="hudN">00</span><i></i><span id="hudT">Intro</span></p>
 
   <main id="main">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top" data-theme="light">
-      <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="top" data-chapter="00" data-title="Intro">
+      <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-      <div class="wrap hero__inner">
+      <div class="hero__grid">
         <div class="hero__text">
-          <h1 class="hero__name" aria-label="Hagar Arafa">
-            <span class="line" aria-hidden="true"><span>Hagar</span></span>
-            <span class="line line--indent" aria-hidden="true"><span>Arafa</span></span>
+          <p class="hero__meta mono" data-hero="1"><span>Portfolio</span><i></i><span>N° 01</span><i></i><span>2026</span></p>
+
+          <h1 class="hero__name" id="heroName" aria-label="Hagar Arafa">
+            <span class="nm" aria-hidden="true">Hagar</span>
+            <span class="nm nm--it" aria-hidden="true">Arafa</span>
           </h1>
 
-          <p class="hero__lede reveal-up" style="--i:3">I build ETL workflows that turn raw files and API data into structured, queryable databases, using SQL Server, SSIS and Python.</p>
-          <div class="hero__actions reveal-up" style="--i:4">
-            <a class="btn btn--solid" href="#work">
-              <span>See selected work</span>
-              <svg aria-hidden="true"><use href="#arrow"/></svg>
-            </a>
+          <p class="hero__lede" data-hero="3">Junior data engineer in Alexandria. I build ETL workflows that turn raw files and API data into structured, queryable databases, using SQL Server, SSIS and Python.</p>
+
+          <div class="hero__actions" data-hero="4">
+            <a class="btn btn--solid mag" href="#work"><span class="roll" data-t="See selected work"><span>See selected work</span></span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
             <a class="link" href="assets/Hagar-Arafa-CV.pdf" download>Download CV</a>
           </div>
         </div>
 
-        <figure class="hero__portrait reveal-up" style="--i:2">
-          <div class="arch">
-            <span class="arch__fallback" aria-hidden="true">HA</span>
-            <img src="assets/hager-arafa.jpg" alt="Portrait of Hagar Arafa" width="352" height="440" decoding="async">
+        <figure class="lens" id="lens" data-hero="2">
+          <svg class="lens__ring" viewBox="0 0 400 400" aria-hidden="true">
+            <circle cx="200" cy="200" r="198" fill="none" stroke="currentColor" stroke-width=".8" opacity=".35"/>
+            <path d="M200.00 25.00L200.00 9.00M209.53 18.25L210.00 9.26M219.02 19.00L219.96 10.05M228.47 20.24L229.88 11.35M237.84 21.98L239.71 13.17M247.11 24.20L249.43 15.51M256.24 26.91L259.02 18.35M265.22 30.09L268.45 21.69M274.03 33.73L277.69 25.51M282.63 37.84L286.71 29.82M287.50 48.45L295.50 34.59M299.12 47.36L304.03 39.81M306.98 52.76L312.27 45.48M314.54 58.56L320.20 51.57M321.78 64.75L327.80 58.06M328.69 71.31L335.06 64.94M335.25 78.22L341.94 72.20M341.44 85.46L348.43 79.80M347.24 93.02L354.52 87.73M352.64 100.88L360.19 95.97M351.55 112.50L365.41 104.50M362.16 117.37L370.18 113.29M366.27 125.97L374.49 122.31M369.91 134.78L378.31 131.55M373.09 143.76L381.65 140.98M375.80 152.89L384.49 150.57M378.02 162.16L386.83 160.29M379.76 171.53L388.65 170.12M381.00 180.98L389.95 180.04M381.75 190.47L390.74 190.00M375.00 200.00L391.00 200.00M381.75 209.53L390.74 210.00M381.00 219.02L389.95 219.96M379.76 228.47L388.65 229.88M378.02 237.84L386.83 239.71M375.80 247.11L384.49 249.43M373.09 256.24L381.65 259.02M369.91 265.22L378.31 268.45M366.27 274.03L374.49 277.69M362.16 282.63L370.18 286.71M351.55 287.50L365.41 295.50M352.64 299.12L360.19 304.03M347.24 306.98L354.52 312.27M341.44 314.54L348.43 320.20M335.25 321.78L341.94 327.80M328.69 328.69L335.06 335.06M321.78 335.25L327.80 341.94M314.54 341.44L320.20 348.43M306.98 347.24L312.27 354.52M299.12 352.64L304.03 360.19M287.50 351.55L295.50 365.41M282.63 362.16L286.71 370.18M274.03 366.27L277.69 374.49M265.22 369.91L268.45 378.31M256.24 373.09L259.02 381.65M247.11 375.80L249.43 384.49M237.84 378.02L239.71 386.83M228.47 379.76L229.88 388.65M219.02 381.00L219.96 389.95M209.53 381.75L210.00 390.74M200.00 375.00L200.00 391.00M190.47 381.75L190.00 390.74M180.98 381.00L180.04 389.95M171.53 379.76L170.12 388.65M162.16 378.02L160.29 386.83M152.89 375.80L150.57 384.49M143.76 373.09L140.98 381.65M134.78 369.91L131.55 378.31M125.97 366.27L122.31 374.49M117.37 362.16L113.29 370.18M112.50 351.55L104.50 365.41M100.88 352.64L95.97 360.19M93.02 347.24L87.73 354.52M85.46 341.44L79.80 348.43M78.22 335.25L72.20 341.94M71.31 328.69L64.94 335.06M64.75 321.78L58.06 327.80M58.56 314.54L51.57 320.20M52.76 306.98L45.48 312.27M47.36 299.12L39.81 304.03M48.45 287.50L34.59 295.50M37.84 282.63L29.82 286.71M33.73 274.03L25.51 277.69M30.09 265.22L21.69 268.45M26.91 256.24L18.35 259.02M24.20 247.11L15.51 249.43M21.98 237.84L13.17 239.71M20.24 228.47L11.35 229.88M19.00 219.02L10.05 219.96M18.25 209.53L9.26 210.00M25.00 200.00L9.00 200.00M18.25 190.47L9.26 190.00M19.00 180.98L10.05 180.04M20.24 171.53L11.35 170.12M21.98 162.16L13.17 160.29M24.20 152.89L15.51 150.57M26.91 143.76L18.35 140.98M30.09 134.78L21.69 131.55M33.73 125.97L25.51 122.31M37.84 117.37L29.82 113.29M48.45 112.50L34.59 104.50M47.36 100.88L39.81 95.97M52.76 93.02L45.48 87.73M58.56 85.46L51.57 79.80M64.75 78.22L58.06 72.20M71.31 71.31L64.94 64.94M78.22 64.75L72.20 58.06M85.46 58.56L79.80 51.57M93.02 52.76L87.73 45.48M100.88 47.36L95.97 39.81M112.50 48.45L104.50 34.59M117.37 37.84L113.29 29.82M125.97 33.73L122.31 25.51M134.78 30.09L131.55 21.69M143.76 26.91L140.98 18.35M152.89 24.20L150.57 15.51M162.16 21.98L160.29 13.17M171.53 20.24L170.12 11.35M180.98 19.00L180.04 10.05M190.47 18.25L190.00 9.26" fill="none" stroke="currentColor" stroke-width=".9" opacity=".55"/>
+            <circle cx="200" cy="200" r="146" fill="none" stroke="currentColor" stroke-width=".8" opacity=".35"/>
+            <g class="lens__text">
+              <defs><path id="ringPath" d="M200 200m-158 0a158 158 0 1 1 316 0a158 158 0 1 1-316 0"/></defs>
+              <text><textPath href="#ringPath" textLength="985" lengthAdjust="spacing">DATA ENGINEER · ALEXANDRIA · 31.20°N 29.92°E · SQL · ETL · PYTHON · POSTGIS · </textPath></text>
+            </g>
+            <g class="lens__hand" id="lensHand"><line x1="200" y1="46" x2="200" y2="2" stroke="var(--brass)" stroke-width="1.6"/><circle cx="200" cy="2" r="3" fill="var(--glow)"/></g>
+          </svg>
+
+          <div class="lens__glass" id="lensGlass">
+            <span class="lens__fallback" aria-hidden="true">HA</span>
+            <img class="lens__img lens__img--duo" src="assets/hager-arafa.jpg" alt="Portrait of Hagar Arafa" width="640" height="640" decoding="async">
+            <img class="lens__img lens__img--col" id="lensCol" src="assets/hager-arafa.jpg" alt="" aria-hidden="true" width="640" height="640" decoding="async">
+            <span class="lens__shade" aria-hidden="true"></span>
           </div>
-          <figcaption class="arch__tag">
-            <span class="arch__coord">31.20°N  29.92°E</span>
-            <span>Junior data engineer, Alexandria</span>
-          </figcaption>
+          <figcaption class="lens__cap mono">Fig. 00 — H. Arafa</figcaption>
+        </figure>
+      </div>
+
+      <a class="hero__scroll mono" href="#about" data-hero="5"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="chapter" id="about" data-chapter="01" data-title="About">
+      <div class="wrap">
+        <header class="chap" data-reveal>
+        <span class="chap__n mono">01</span>
+        <span class="chap__t mono">About</span>
+        <span class="chap__r" aria-hidden="true"></span>
+      </header>
+        <div class="about">
+          <h2 class="display" data-words>I look for the <em>structure</em> in messy things.</h2>
+          <div class="about__body prose">
+            <p class="prose__lead" data-reveal>I graduated in mathematics and taught it online for about two years. The work was about breaking a hard problem into clear steps, then using learner data to see where people were getting stuck.</p>
+            <p data-reveal>It is the same habit I bring to databases and pipelines. I’m now in the Digital Egypt Pioneers Initiative (DEPI) Data Engineering track. I have built an SSIS ETL project and Python data-collection scripts, and I’m working on a team graduation project: a geospatial database for coastal erosion and risk mapping.</p>
+            <p data-reveal>I care about the unglamorous parts that make data trustworthy: clean inputs, clear schemas and workflows that run the same way every time.</p>
+          </div>
+        </div>
+
+        <figure class="signal" id="signal" data-reveal>
+          <svg viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="75" x2="1200" y2="75" class="signal__axis"/>
+            <path id="signalRaw" class="signal__raw" d=""/>
+            <path id="signalClean" class="signal__clean" d=""/>
+          </svg>
+          <figcaption class="mono"><span>Fig. 01 — The same signal, before and after cleaning</span><span id="signalPct">noise 100%</span></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" data-theme="light">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2 class="h2">I look for the structure in messy things.</h2>
+    <!-- ========== WORK ========== -->
+    <section class="chapter" id="work" data-chapter="02" data-title="Work">
+      <div class="wrap">
+        <header class="chap" data-reveal>
+        <span class="chap__n mono">02</span>
+        <span class="chap__t mono">Selected work</span>
+        <span class="chap__r" aria-hidden="true"></span>
+      </header>
+        <div class="sect-head">
+          <h2 class="display" data-words>Selected <em>work</em></h2>
+          <p class="sect-head__note" data-reveal>Every project moves data from a source, through a process, to an output you can use. Open a dossier to see how.</p>
         </div>
 
-        <div class="split__body prose">
-          <p class="prose__lead">I graduated in mathematics and taught it online for about two years. The work was about breaking a hard problem into clear steps, then using learner data to see where people were getting stuck.</p>
-          <p>It is the same habit I bring to databases and pipelines. I’m now in the Digital Egypt Pioneers Initiative (DEPI) Data Engineering track. I have built an SSIS ETL project and Python data-collection scripts, and I’m working on a team graduation project: a geospatial database for coastal erosion and risk mapping.</p>
-          <p>I care about the unglamorous parts that make data trustworthy: clean inputs, clear schemas and workflows that run the same way every time.</p>
+        <ul class="projs" id="projs">
+          <!-- TO ADD A PROJECT: in build notes (README) copy one <li class="proj"> and one <article class="dossier"> and change the numbers. -->
+          
+            <li class="proj" data-reveal style="--i:1">
+              <a class="proj__a" href="#p1" data-open="p1" aria-haspopup="dialog">
+                <span class="proj__n">01</span>
+                <span class="proj__t">Telecom Data Integration</span>
+                <span class="proj__s">SQL Server · SSIS · ETL</span>
+                <span class="tag">Completed</span>
+                <span class="proj__go" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+              </a>
+            </li>
+            <li class="proj" data-reveal style="--i:2">
+              <a class="proj__a" href="#p2" data-open="p2" aria-haspopup="dialog">
+                <span class="proj__n">02</span>
+                <span class="proj__t">Shoreline Analytics</span>
+                <span class="proj__s">PostgreSQL · PostGIS · Docker · Python · GeoPandas</span>
+                <span class="tag tag--live"><i></i>In progress</span>
+                <span class="proj__go" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+              </a>
+            </li>
+            <li class="proj" data-reveal style="--i:3">
+              <a class="proj__a" href="#p3" data-open="p3" aria-haspopup="dialog">
+                <span class="proj__n">03</span>
+                <span class="proj__t">Naukrigulf Job Scraper</span>
+                <span class="proj__s">Python · Selenium · Pandas</span>
+                <span class="tag">Completed</span>
+                <span class="proj__go" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+              </a>
+            </li>
+            <li class="proj" data-reveal style="--i:4">
+              <a class="proj__a" href="#p4" data-open="p4" aria-haspopup="dialog">
+                <span class="proj__n">04</span>
+                <span class="proj__t">Job Listings via REST API</span>
+                <span class="proj__s">Python · Requests · Pandas</span>
+                <span class="tag">Completed</span>
+                <span class="proj__go" aria-hidden="true"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+              </a>
+            </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== TOOLBOX ========== -->
+    <section class="chapter" id="toolbox" data-chapter="03" data-title="Toolbox">
+      <div class="wrap">
+        <header class="chap" data-reveal>
+        <span class="chap__n mono">03</span>
+        <span class="chap__t mono">Toolbox</span>
+        <span class="chap__r" aria-hidden="true"></span>
+      </header>
+        <div class="sect-head">
+          <h2 class="display" data-words>The <em>toolbox</em></h2>
+          <p class="sect-head__note query mono" data-reveal><span class="q-k">SELECT</span> * <span class="q-k">FROM</span> toolbox <span class="q-k">WHERE</span> job = <span class="q-s">'data engineering'</span>;</p>
+        </div>
+        <div class="tables">
+          
+          <section class="tbl" data-reveal style="--i:0">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>databases</b></p></header>
+            <h3 class="tbl__t">Databases</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>Microsoft SQL Server</span></li><li><span class="tbl__c">02</span><span>PostgreSQL</span></li><li><span class="tbl__c">03</span><span>SQL and T-SQL</span></li><li><span class="tbl__c">04</span><span>Relational design</span></li><li><span class="tbl__c">05</span><span>Joins and subqueries</span></li><li><span class="tbl__c">06</span><span>CTEs</span></li><li><span class="tbl__c">07</span><span>Window functions</span></li><li><span class="tbl__c">08</span><span>Stored procedures</span></li><li><span class="tbl__c">09</span><span>Triggers</span></li><li><span class="tbl__c">10</span><span>Transactions</span></li></ul>
+            <p class="mono tbl__f">10 rows</p>
+          </section>
+          <section class="tbl" data-reveal style="--i:1">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>etl</b></p></header>
+            <h3 class="tbl__t">ETL and integration</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>SSIS</span></li><li><span class="tbl__c">02</span><span>ETL workflows</span></li><li><span class="tbl__c">03</span><span>Data extraction</span></li><li><span class="tbl__c">04</span><span>Transformation</span></li><li><span class="tbl__c">05</span><span>Loading</span></li></ul>
+            <p class="mono tbl__f">5 rows</p>
+          </section>
+          <section class="tbl" data-reveal style="--i:2">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>python</b></p></header>
+            <h3 class="tbl__t">Python and data processing</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>Python</span></li><li><span class="tbl__c">02</span><span>Pandas</span></li><li><span class="tbl__c">03</span><span>NumPy fundamentals</span></li><li><span class="tbl__c">04</span><span>Data cleaning</span></li><li><span class="tbl__c">05</span><span>Validation</span></li><li><span class="tbl__c">06</span><span>JSON</span></li><li><span class="tbl__c">07</span><span>CSV</span></li></ul>
+            <p class="mono tbl__f">7 rows</p>
+          </section>
+          <section class="tbl" data-reveal style="--i:0">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>collection</b></p></header>
+            <h3 class="tbl__t">Data collection</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>Python Requests</span></li><li><span class="tbl__c">02</span><span>REST APIs</span></li><li><span class="tbl__c">03</span><span>Selenium</span></li><li><span class="tbl__c">04</span><span>Web scraping</span></li></ul>
+            <p class="mono tbl__f">4 rows</p>
+          </section>
+          <section class="tbl" data-reveal style="--i:1">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>geo</b></p><span class="tag tag--live"><i></i>Learning now</span></header>
+            <h3 class="tbl__t">Geospatial</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>PostGIS</span></li><li><span class="tbl__c">02</span><span>GeoPandas</span></li><li><span class="tbl__c">03</span><span>Docker</span></li><li><span class="tbl__c">04</span><span>pgAdmin</span></li></ul>
+            <p class="mono tbl__f">4 rows</p>
+          </section>
+          <section class="tbl" data-reveal style="--i:2">
+            <header class="tbl__h"><p class="mono tbl__name">table <b>tools</b></p></header>
+            <h3 class="tbl__t">Everyday tools</h3>
+            <ul class="tbl__rows"><li><span class="tbl__c">01</span><span>Git</span></li><li><span class="tbl__c">02</span><span>GitHub</span></li><li><span class="tbl__c">03</span><span>VS Code</span></li><li><span class="tbl__c">04</span><span>Jupyter Notebook</span></li></ul>
+            <p class="mono tbl__f">4 rows</p>
+          </section>
         </div>
       </div>
     </section>
 
-    <!-- ============ WORK ============ -->
-    <section class="section section--dark" id="work" data-theme="dark">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2 class="h2">Selected work</h2>
-          <p class="split__note">Every project moves data from a source, through a process, to an output you can use.</p>
+    <!-- ========== PATH ========== -->
+    <section class="chapter" id="path" data-chapter="04" data-title="Path">
+      <div class="wrap">
+        <header class="chap" data-reveal>
+        <span class="chap__n mono">04</span>
+        <span class="chap__t mono">Path</span>
+        <span class="chap__r" aria-hidden="true"></span>
+      </header>
+        <div class="sect-head">
+          <h2 class="display" data-words>Mathematics, then teaching, now <em>data</em></h2>
         </div>
-
-        <div class="split__body">
-          <ul class="rows" id="rows">
-
-            <!-- TO ADD A PROJECT: copy one whole <li class="row"> ... </li> block,
-                 paste it below the last one, change the text and the ids
-                 (p5-head / p5-panel). Delete a link line if you have no link. -->
-
-            <li class="row">
-              <h3 class="row__title">
-                <button class="row__head" type="button" id="p1-head" aria-expanded="false" aria-controls="p1-panel">
-                  <span class="row__name">Telecom Data Integration</span>
-                  <span class="row__stack">SQL Server · SSIS · ETL</span>
-                  <span class="row__icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="row__panel" id="p1-panel" role="region" aria-labelledby="p1-head">
-                <div class="row__clip">
-                  <div class="row__body">
-                    <p class="row__text">A completed ETL project that processes 13 telecom CSV source files. SSIS workflows handle extraction, transformation and loading into SQL Server.</p>
-                    <ol class="flow" aria-label="Data flow">
-                      <li><span class="flow__k">Source</span><span class="flow__v">13 telecom CSV files</span></li>
-                      <li><span class="flow__k">Process</span><span class="flow__v">SSIS workflows</span></li>
-                      <li><span class="flow__k">Output</span><span class="flow__v">SQL Server</span></li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <h3 class="row__title">
-                <button class="row__head" type="button" id="p2-head" aria-expanded="false" aria-controls="p2-panel">
-                  <span class="row__name">Shoreline Analytics <span class="badge">In progress</span></span>
-                  <span class="row__stack">PostgreSQL · PostGIS · Docker · Python · GeoPandas</span>
-                  <span class="row__icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="row__panel" id="p2-panel" role="region" aria-labelledby="p2-head">
-                <div class="row__clip">
-                  <div class="row__body">
-                    <p class="row__text">Coastal erosion and risk mapping. This is a team graduation project, still in progress. My responsibility is the database design, with geospatial data management and SQL-based risk assessment planned next.</p>
-                    <ol class="flow" aria-label="Project scope">
-                      <li><span class="flow__k">My part</span><span class="flow__v">Database design</span></li>
-                      <li><span class="flow__k">Planned</span><span class="flow__v">Geospatial data management</span></li>
-                      <li><span class="flow__k">Planned</span><span class="flow__v">SQL-based risk assessment</span></li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <h3 class="row__title">
-                <button class="row__head" type="button" id="p3-head" aria-expanded="false" aria-controls="p3-panel">
-                  <span class="row__name">Naukrigulf Job Scraper</span>
-                  <span class="row__stack">Python · Selenium · Pandas</span>
-                  <span class="row__icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="row__panel" id="p3-panel" role="region" aria-labelledby="p3-head">
-                <div class="row__clip">
-                  <div class="row__body">
-                    <p class="row__text">A Selenium scraper that collects Data Engineer job listings from the first three Naukrigulf result pages, opens each listing for the full description, and exports a structured CSV with job title, company, location, experience, job URL and description.</p>
-                    <ol class="flow" aria-label="Data flow">
-                      <li><span class="flow__k">Source</span><span class="flow__v">3 result pages</span></li>
-                      <li><span class="flow__k">Process</span><span class="flow__v">Selenium and Pandas</span></li>
-                      <li><span class="flow__k">Output</span><span class="flow__v">CSV, 90 listings, 6 fields</span></li>
-                    </ol>
-                    <a class="link link--on-dark" href="https://github.com/hegererefe111-debug/naukrigulf-data-engineer-scraper" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <h3 class="row__title">
-                <button class="row__head" type="button" id="p4-head" aria-expanded="false" aria-controls="p4-panel">
-                  <span class="row__name">Job Listings via REST API</span>
-                  <span class="row__stack">Python · Requests · Pandas</span>
-                  <span class="row__icon" aria-hidden="true"></span>
-                </button>
-              </h3>
-              <div class="row__panel" id="p4-panel" role="region" aria-labelledby="p4-head">
-                <div class="row__clip">
-                  <div class="row__body">
-                    <p class="row__text">Retrieves job-market records from the ArbeitNow public API and processes them with Pandas.</p>
-                    <ol class="flow" aria-label="Data flow">
-                      <li><span class="flow__k">Source</span><span class="flow__v">ArbeitNow public API</span></li>
-                      <li><span class="flow__k">Process</span><span class="flow__v">Requests and Pandas</span></li>
-                      <li><span class="flow__k">Output</span><span class="flow__v">About 250 job records</span></li>
-                    </ol>
-                  </div>
-                </div>
-              </div>
-            </li>
-
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ TOOLBOX ============ -->
-    <section class="section" id="toolbox" data-theme="light">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2 class="h2">Toolbox</h2>
-          <p class="split__note">What I use, grouped by the job it does.</p>
-        </div>
-
-        <div class="split__body">
-          <dl class="schema">
-            <div class="schema__row">
-              <dt>Databases</dt>
-              <dd>Microsoft SQL Server, PostgreSQL, SQL and T-SQL, relational database design, joins, CTEs, subqueries, window functions, stored procedures, triggers, transactions</dd>
-            </div>
-            <div class="schema__row">
-              <dt>ETL and integration</dt>
-              <dd>SSIS, ETL workflows, data extraction, transformation and loading</dd>
-            </div>
-            <div class="schema__row">
-              <dt>Python and data processing</dt>
-              <dd>Python, Pandas, NumPy fundamentals, data cleaning, validation, JSON, CSV</dd>
-            </div>
-            <div class="schema__row">
-              <dt>Data collection</dt>
-              <dd>Python Requests, REST APIs, Selenium, web scraping</dd>
-            </div>
-            <div class="schema__row">
-              <dt>Geospatial <span class="badge badge--light">Learning now</span></dt>
-              <dd>PostGIS, GeoPandas, Docker, pgAdmin</dd>
-            </div>
-            <div class="schema__row">
-              <dt>Everyday tools</dt>
-              <dd>Git, GitHub, VS Code, Jupyter Notebook</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ PATH ============ -->
-    <section class="section" id="path" data-theme="light">
-      <div class="wrap split">
-        <div class="split__head">
-          <h2 class="h2">Path</h2>
-          <p class="split__note">Mathematics first, then teaching, now data engineering.</p>
-        </div>
-
-        <div class="split__body">
-          <ol class="path" id="pathList">
-            <li class="path__item">
-              <p class="path__when">2026 to now</p>
+        <div class="path" id="path-wrap">
+          <span class="path__line" aria-hidden="true"><span class="path__fill" id="pathFill"></span></span>
+          <ol class="path__list">
+            
+            <li class="path__item" data-reveal>
+              <p class="path__when mono">2026 — now</p>
               <h3 class="path__title">DEPI, Data Engineering Track</h3>
               <p class="path__text">Digital Egypt Pioneers Initiative. Practical training in Python, SQL and T-SQL, database design, data processing, APIs and ETL concepts.</p>
             </li>
-            <li class="path__item">
-              <p class="path__when">About 2 years</p>
+            <li class="path__item" data-reveal>
+              <p class="path__when mono">About 2 years</p>
               <h3 class="path__title">Online Mathematics Teacher</h3>
               <p class="path__text">Delivered online lessons, managed instructional activities, monitored learner progress and used performance analysis to identify learning gaps.</p>
             </li>
-            <li class="path__item">
-              <p class="path__when">2021 to 2025</p>
+            <li class="path__item" data-reveal>
+              <p class="path__when mono">2021 — 2025</p>
               <h3 class="path__title">B.Sc. in General Mathematics</h3>
               <p class="path__text">Faculty of Education, Kafrelsheikh University.</p>
             </li>
-            <li class="path__item">
-              <p class="path__when">Diploma</p>
+            <li class="path__item" data-reveal>
+              <p class="path__when mono">Diploma</p>
               <h3 class="path__title">Teacher Preparation Diploma in Mathematics</h3>
               <p class="path__text">One-year programme at AASTMT, Alexandria.</p>
             </li>
@@ -347,34 +323,160 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section section--dark contact" id="contact" data-theme="dark">
-      <canvas class="contact__field" id="field2" aria-hidden="true"></canvas>
-      <div class="wrap contact__inner">
-        <h2 class="contact__title">Let’s build something useful.</h2>
-        <p class="contact__lede">I’m open to junior data engineering roles and practical data projects. The quickest way to reach me is email.</p>
+    <!-- ========== CONTACT ========== -->
+    <section class="chapter contact" id="contact" data-chapter="05" data-title="Contact">
+      <canvas class="field field--contact" id="field2" aria-hidden="true"></canvas>
+      <div class="wrap contact__in">
+        <header class="chap" data-reveal>
+        <span class="chap__n mono">05</span>
+        <span class="chap__t mono">Contact</span>
+        <span class="chap__r" aria-hidden="true"></span>
+      </header>
+        <h2 class="display display--xl" data-words>Let’s build something <em>useful.</em></h2>
+        <p class="contact__lede" data-reveal>I’m open to junior data engineering roles and practical data projects. The quickest way to reach me is email.</p>
 
-        <div class="contact__mail">
+        <div class="contact__mail" data-reveal>
           <a class="mail" id="mail" href="mailto:hagar.arafa.tech@gmail.com">hagar.arafa.tech@gmail.com</a>
-          <button class="copy" id="copyMail" type="button">Copy</button>
+          <button class="btn btn--ghost mag" id="copyMail" type="button"><span id="copyLabel">Copy</span></button>
         </div>
 
-        <ul class="contact__links">
-          <li><a class="link link--on-dark" href="https://www.linkedin.com/in/hagar-arafa-413707416/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a class="link link--on-dark" href="https://github.com/hegererefe111-debug" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a class="link link--on-dark" href="assets/Hagar-Arafa-CV.pdf" download>Download CV</a></li>
+        <ul class="contact__links" data-reveal>
+          <li><a class="link" href="https://www.linkedin.com/in/hagar-arafa-413707416/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link" href="https://github.com/hegererefe111-debug" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a class="link" href="assets/Hagar-Arafa-CV.pdf" download>Download CV</a></li>
         </ul>
       </div>
     </section>
   </main>
 
-  <footer class="foot" data-theme="dark">
-    <div class="wrap foot__inner">
-      <p>&copy; <span id="year">2026</span> Hagar Arafa</p>
-      <p>Set in Latin Modern and Inter <span class="qed" aria-hidden="true"></span></p>
-      <a class="foot__top" href="#top">Back to top</a>
+  <footer class="foot">
+    <div class="foot__in">
+      <p class="mono">&copy; <span id="year">2026</span> Hagar Arafa</p>
+      <p class="mono foot__set">Set in Inter Display, Lora and Latin Modern Mono <span class="qed" aria-hidden="true"></span></p>
+      <a class="mono foot__top" href="#top">Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- ========== DOSSIERS (open as full-screen panels with JS; stacked in the page without it) ========== -->
+  <div class="dossiers" id="dossiers">
+    
+    <article class="dossier" id="p1" role="dialog" aria-modal="true" aria-labelledby="p1-t" data-index="1">
+      <div class="dossier__bar">
+        <p class="mono">Dossier N° 01 / 04</p>
+        <div class="dossier__nav">
+          <button type="button" class="ibtn" data-dnav="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn" data-dnav="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn ibtn--text" data-dclose><span>Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
+      <div class="dossier__scroll">
+        <div class="wrap dossier__in">
+          <p class="dossier__n" aria-hidden="true">01</p>
+          <div class="dossier__head">
+            <p class="dossier__status"><span class="tag">Completed</span></p>
+            <h3 class="dossier__title" id="p1-t">Telecom Data Integration</h3>
+            <p class="dossier__stack">SQL Server · SSIS · ETL</p>
+          </div>
+          <div class="dossier__body">
+            <p class="dossier__lead">A completed ETL project that processes 13 telecom CSV source files. SSIS workflows handle extraction, transformation and loading into SQL Server.</p>
+            <figure class="pipe">
+              <figcaption class="mono">Fig. 01 — Data flow</figcaption>
+              <ol class="pipe__row"><li class="pipe__node"><span class="pipe__k">Source</span><span class="pipe__v">13 telecom CSV files</span></li><li class="pipe__node"><span class="pipe__k">Process</span><span class="pipe__v">SSIS workflows</span></li><li class="pipe__node"><span class="pipe__k">Output</span><span class="pipe__v">SQL Server</span></li></ol>
+            </figure>
+            <dl class="spec"><div><dt>Type</dt><dd>ETL project</dd></div><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Stack</dt><dd>SQL Server, SSIS</dd></div><div><dt>Input</dt><dd>13 CSV files</dd></div></dl>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="dossier" id="p2" role="dialog" aria-modal="true" aria-labelledby="p2-t" data-index="2">
+      <div class="dossier__bar">
+        <p class="mono">Dossier N° 02 / 04</p>
+        <div class="dossier__nav">
+          <button type="button" class="ibtn" data-dnav="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn" data-dnav="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn ibtn--text" data-dclose><span>Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
+      <div class="dossier__scroll">
+        <div class="wrap dossier__in">
+          <p class="dossier__n" aria-hidden="true">02</p>
+          <div class="dossier__head">
+            <p class="dossier__status"><span class="tag tag--live"><i></i>In progress</span></p>
+            <h3 class="dossier__title" id="p2-t">Shoreline Analytics</h3>
+            <p class="dossier__stack">PostgreSQL · PostGIS · Docker · Python · GeoPandas</p>
+          </div>
+          <div class="dossier__body">
+            <p class="dossier__lead">Coastal erosion and risk mapping for the Alexandria shoreline. This is a team graduation project, still in progress. I own the PostGIS database; geospatial data management and SQL-based risk assessment are planned next.</p>
+            <figure class="pipe">
+              <figcaption class="mono">Fig. 02 — Project scope</figcaption>
+              <ol class="pipe__row"><li class="pipe__node"><span class="pipe__k">My part</span><span class="pipe__v">PostGIS database design</span></li><li class="pipe__node"><span class="pipe__k">Planned</span><span class="pipe__v">Geospatial data management</span></li><li class="pipe__node"><span class="pipe__k">Planned</span><span class="pipe__v">SQL-based risk assessment</span></li></ol>
+            </figure>
+            <dl class="spec"><div><dt>Type</dt><dd>Team graduation project</dd></div><div><dt>Status</dt><dd>In progress</dd></div><div><dt>Stack</dt><dd>PostgreSQL, PostGIS, Docker, Python, GeoPandas</dd></div><div><dt>Data</dt><dd>Sentinel-2 imagery</dd></div></dl>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="dossier" id="p3" role="dialog" aria-modal="true" aria-labelledby="p3-t" data-index="3">
+      <div class="dossier__bar">
+        <p class="mono">Dossier N° 03 / 04</p>
+        <div class="dossier__nav">
+          <button type="button" class="ibtn" data-dnav="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn" data-dnav="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn ibtn--text" data-dclose><span>Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
+      <div class="dossier__scroll">
+        <div class="wrap dossier__in">
+          <p class="dossier__n" aria-hidden="true">03</p>
+          <div class="dossier__head">
+            <p class="dossier__status"><span class="tag">Completed</span></p>
+            <h3 class="dossier__title" id="p3-t">Naukrigulf Job Scraper</h3>
+            <p class="dossier__stack">Python · Selenium · Pandas</p>
+          </div>
+          <div class="dossier__body">
+            <p class="dossier__lead">A Selenium scraper that collects Data Engineer job listings from the first three Naukrigulf result pages, opens each listing for the full description, and exports a structured CSV with job title, company, location, experience, job URL and description.</p>
+            <figure class="pipe">
+              <figcaption class="mono">Fig. 03 — Data flow</figcaption>
+              <ol class="pipe__row"><li class="pipe__node"><span class="pipe__k">Source</span><span class="pipe__v">3 result pages</span></li><li class="pipe__node"><span class="pipe__k">Process</span><span class="pipe__v">Selenium and Pandas</span></li><li class="pipe__node"><span class="pipe__k">Output</span><span class="pipe__v">CSV, 90 listings, 6 fields</span></li></ol>
+            </figure>
+            <dl class="spec"><div><dt>Type</dt><dd>Web scraper</dd></div><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Stack</dt><dd>Python, Selenium, Pandas</dd></div><div><dt>Output</dt><dd>Structured CSV</dd></div></dl>
+            <a class="btn btn--ghost" href="https://github.com/hegererefe111-debug/naukrigulf-data-engineer-scraper" target="_blank" rel="noopener noreferrer"><span>View the code on GitHub</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5L12.5 3.5M5 3.5H12.5V11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="dossier" id="p4" role="dialog" aria-modal="true" aria-labelledby="p4-t" data-index="4">
+      <div class="dossier__bar">
+        <p class="mono">Dossier N° 04 / 04</p>
+        <div class="dossier__nav">
+          <button type="button" class="ibtn" data-dnav="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn" data-dnav="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <button type="button" class="ibtn ibtn--text" data-dclose><span>Close</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+        </div>
+      </div>
+      <div class="dossier__scroll">
+        <div class="wrap dossier__in">
+          <p class="dossier__n" aria-hidden="true">04</p>
+          <div class="dossier__head">
+            <p class="dossier__status"><span class="tag">Completed</span></p>
+            <h3 class="dossier__title" id="p4-t">Job Listings via REST API</h3>
+            <p class="dossier__stack">Python · Requests · Pandas</p>
+          </div>
+          <div class="dossier__body">
+            <p class="dossier__lead">Retrieves job-market records from the ArbeitNow public API and processes them with Pandas.</p>
+            <figure class="pipe">
+              <figcaption class="mono">Fig. 04 — Data flow</figcaption>
+              <ol class="pipe__row"><li class="pipe__node"><span class="pipe__k">Source</span><span class="pipe__v">ArbeitNow public API</span></li><li class="pipe__node"><span class="pipe__k">Process</span><span class="pipe__v">Requests and Pandas</span></li><li class="pipe__node"><span class="pipe__k">Output</span><span class="pipe__v">About 250 job records</span></li></ol>
+            </figure>
+            <dl class="spec"><div><dt>Type</dt><dd>API collection</dd></div><div><dt>Status</dt><dd>Completed</dd></div><div><dt>Stack</dt><dd>Python, Requests, Pandas</dd></div><div><dt>Output</dt><dd>About 250 records</dd></div></dl>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
 
   <script src="script.js" defer></script>
 </body>
